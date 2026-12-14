@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rescate de Enjambres y Colonias | Perito Apicultor SADA</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --verde-institucional: #1f3d2b;
+      --ambar-alerta: #d98218;
+      --fondo-crema: #faf8f3;
+      --texto-oscuro: #222222;
+      --blanco: #ffffff;
+      --borde-suave: #e2ddd2;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      color: var(--texto-oscuro);
+      background-color: var(--fondo-crema);
+      line-height: 1.6;
+    }
+
+    header {
+      background-color: var(--verde-institucional);
+      color: var(--blanco);
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    }
+
+    .brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+    }
+
+    .brand span {
+      color: var(--ambar-alerta);
+    }
+
+    nav a {
+      color: var(--blanco);
+      text-decoration: none;
+      margin-left: 1.2rem;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .hero {
+      background: linear-gradient(rgba(31, 61, 43, 0.85), rgba(31, 61, 43, 0.88)),
+                  url('https://images.unsplash.com/photo-1558642452-9d2a7deb7f62?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+      color: var(--blanco);
+      text-align: center;
+      padding: 4.5rem 1.5rem;
+    }
+
+    .badge-institucional {
+      display: inline-block;
+      background-color: rgba(217, 130, 24, 0.2);
+      border: 1px solid var(--ambar-alerta);
+      color: #ffd08a;
+      padding: 0.4rem 1rem;
+      border-radius: 50px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 1.2rem;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      line-height: 1.2;
+      max-width: 800px;
+      margin: 0 auto 1rem auto;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      max-width: 680px;
+      margin: 0 auto 2rem auto;
+      opacity: 0.95;
+    }
+
+    .btn-urgencia {
+      display: inline-block;
+      background-color: var(--ambar-alerta);
+      color: var(--blanco);
+      padding: 1rem 2rem;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 1rem;
+      letter-spacing: 0.5px;
+      box-shadow: 0 4px 12px rgba(217, 130, 24, 0.4);
+      transition: transform 0.2s, background 0.3s;
+    }
+
+    .btn-urgencia:hover {
+      background-color: #b86b0e;
+      transform: translateY(-2px);
+    }
+
+    .section {
+      max-width: 1050px;
+      margin: 0 auto;
+      padding: 4rem 1.5rem;
+    }
+
+    .section-title {
+      text-align: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      color: var(--verde-institucional);
+      margin-bottom: 0.8rem;
+    }
+
+    .section-subtitle {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 2.5rem auto;
+      color: #555;
+    }
+
+    /* Credenciales SADA */
+    .credenciales-box {
+      background-color: var(--blanco);
+      border-left: 6px solid var(--verde-institucional);
+      border-radius: 10px;
+      padding: 2rem;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .credencial-item h3 {
+      color: var(--verde-institucional);
+      font-size: 1.05rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .credencial-item p {
+      font-size: 0.92rem;
+      color: #444;
+    }
+
+    /* Servicios */
+    .grid-servicios {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.8rem;
+    }
+
+    .card-servicio {
+      background: var(--blanco);
+      border: 1px solid var(--borde-suave);
+      border-radius: 12px;
+      padding: 1.8rem;
+    }
+
+    .card-servicio h3 {
+      color: var(--verde-institucional);
+      margin-bottom: 0.6rem;
+      font-size: 1.15rem;
+    }
+
+    .card-servicio p {
+      font-size: 0.95rem;
+      color: #444;
+    }
+
+    /* Bloque Arancelamiento y Justificación Técnica */
+    .arancel-box {
+      background-color: var(--blanco);
+      border: 2px solid var(--verde-institucional);
+      border-radius: 12px;
+      padding: 2.5rem;
+      margin-top: 3rem;
+      box-shadow: 0 6px 20px rgba(31, 61, 43, 0.08);
+    }
+
+    .arancel-header {
+      text-align: center;
+      margin-bottom: 1.8rem;
+    }
+
+    .arancel-tag {
+      display: inline-block;
+      background-color: var(--verde-institucional);
+      color: var(--blanco);
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      padding: 0.35rem 0.9rem;
+      border-radius: 4px;
+      margin-bottom: 0.6rem;
+    }
+
+    .arancel-header h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.7rem;
+      color: var(--verde-institucional);
+      margin-bottom: 0.5rem;
+    }
+
+    .arancel-header p {
+      color: #444;
+      max-width: 740px;
+      margin: 0 auto;
+      font-size: 0.98rem;
+    }
+
+    .arancel-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.4rem;
+      margin-top: 1.5rem;
+    }
+
+    .arancel-item {
+      background-color: var(--fondo-crema);
+      padding: 1.2rem;
+      border-radius: 8px;
+      border-top: 3px solid var(--ambar-alerta);
+    }
+
+    .arancel-item h4 {
+      color: var(--verde-institucional);
+      font-size: 0.98rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .arancel-item p {
+      font-size: 0.88rem;
+      color: #444;
+    }
+
+    /* Alerta Protocolo */
+    .alerta-protocolo {
+      background-color: #fff3e0;
+      border: 1px solid #f5c27a;
+      border-radius: 12px;
+      padding: 2rem;
+      margin-top: 2.5rem;
+    }
+
+    .alerta-protocolo h3 {
+      color: #9c5500;
+      margin-bottom: 1rem;
+      font-size: 1.2rem;
+    }
+
+    .alerta-protocolo ul {
+      list-style: none;
+    }
+
+    .alerta-protocolo li {
+      margin-bottom: 0.6rem;
+      padding-left: 1.5rem;
+      position: relative;
+      font-size: 0.95rem;
+    }
+
+    .alerta-protocolo li::before {
+      content: "⚠️";
+      position: absolute;
+      left: 0;
+      font-size: 0.85rem;
+    }
+
+    footer {
+      background-color: var(--verde-institucional);
+      color: var(--blanco);
+      text-align: center;
+      padding: 2.5rem 1.5rem;
+    }
+
+    footer p {
+      font-size: 0.9rem;
+      opacity: 0.85;
+      margin-bottom: 0.4rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">Néctar & Origen <span>| Rescates</span></div>
+    <nav>
+      <a href="#respaldo">Respaldo SADA</a>
+      <a href="#intervenciones">Intervenciones</a>
+      <a href="#arancel">Servicio Arancelado</a>
+      <a href="#protocolo">Qué hacer</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="badge-institucional">Perito Apicultor SADA • Grupo Nacional de Rescate</div>
+    <h1>Rescate Profesional de Enjambres y Colonias de Abejas</h1>
+    <p>Intervención técnica, segura y sin insecticidas en viviendas particulares, escuelas, clubes, empresas y espacios públicos.</p>
+    <!-- Reemplazar 54911XXXXXXXX por tu número real -->
+    <a href="https://wa.me/5491178205465?text=Hola!%20Necesito%20presupuestar%20el%20rescate%20de%20un%20enjambre%20o%20colonia%20de%20abejas." class="btn-urgencia" target="_blank">
+      Solicitar Presupuesto por WhatsApp
+    </a>
+  </section>
+
+  <section class="section" id="respaldo">
+    <h2 class="section-title">Respaldo Técnico e Institucional</h2>
+    <p class="section-subtitle">Cada operativo se realiza bajo criterios técnicos apícolas, priorizando la seguridad de las personas y la preservación de las abejas polinizadoras.</p>
+
+    <div class="credenciales-box">
+      <div class="credencial-item">
+        <h3>Perito Apicultor Egresado de SADA</h3>
+        <p>Formación técnica certificada por la <strong>Sociedad Argentina de Apicultores (SADA)</strong> para el manejo seguro y sanitario de colonias.</p>
+      </div>
+      <div class="credencial-item">
+        <h3>Socio Activo de la Institución</h3>
+        <p>Trayectoria y compromiso continuo dentro de la comunidad apícola nacional, cumpliendo estándares profesionales de trabajo.</p>
+      </div>
+      <div class="credencial-item">
+        <h3>Grupo Nacional de Rescate</h3>
+        <p>Integrante activo de la red de rescatistas dedicada a recuperar enjambres y trasladarlos a apiarios habilitados para su cuidado.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="intervenciones">
+    <h2 class="section-title">Tipos de Intervención</h2>
+    <p class="section-subtitle">Evaluamos cada caso según la ubicación, altura, dificultad de acceso y tiempo de instalación de la colonia.</p>
+
+    <div class="grid-servicios">
+      <div class="card-servicio">
+        <h3>Enjambres en Tránsito</h3>
+        <p>Captura rápida de racimos posados en árboles, arbustos, rejas, postes o vehículos antes de que ingresen a una estructura.</p>
+      </div>
+      <div class="card-servicio">
+        <h3>Colonias Instaladas en Viviendas</h3>
+        <p>Extracción técnica de panales alojados en taparrollos de persianas, entretechos, paredes huecas, medidores o chimeneas.</p>
+      </div>
+      <div class="card-servicio">
+        <h3>Escuelas e Instituciones</h3>
+        <p>Atención coordinada en establecimientos educativos, jardines, clubes y edificios públicos para garantizar entornos seguros.</p>
+      </div>
+    </div>
+
+    <!-- Nueva sección explicando por qué el trabajo es pago -->
+    <div class="arancel-box" id="arancel">
+      <div class="arancel-header">
+        <span class="arancel-tag">Servicio Técnico Profesional Arancelado</span>
+        <h3>¿Por qué el rescate tiene un costo?</h3>
+        <p>A diferencia de una fumigación que extermina a los polinizadores y deja panales pudriéndose dentro de la estructura, el rescate apícola es un <strong>trabajo especializado, riesgoso y de seguimiento sanitario</strong> que no termina al retirar las abejas del domicilio.</p>
+      </div>
+
+      <div class="arancel-grid">
+        <div class="arancel-item">
+          <h4>1. Operativo y Equipamiento</h4>
+          <p>Incluye traslado, indumentaria de protección certificada, herramientas de apertura/extracción, trabajo en altura y horas de labor técnica.</p>
+        </div>
+        <div class="arancel-item">
+          <h4>2. Reubicación y Material Apícola</h4>
+          <p>Las colonias rescatadas son trasladadas a nuestro apiario y alojadas en colmenas limpias con cuadros y cera estampada para que puedan reconstruir su nido.</p>
+        </div>
+        <div class="arancel-item">
+          <h4>3. Tratamiento Sanitario (Varroa)</h4>
+          <p>Todo enjambre silvestre ingresa en cuarentena y recibe <strong>tratamientos sanitarios contra el ácaro <em>Varroa destructor</em></strong> y control de enfermedades para evitar contagios.</p>
+        </div>
+        <div class="arancel-item">
+          <h4>4. Alimentación y Recuperación</h4>
+          <p>Durante los primeros meses la colonia no produce miel: requiere insumos veterinarios, suplementación nutricional y revisión periódica hasta estabilizarse.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="alerta-protocolo" id="protocolo">
+      <h3>¿Encontraste abejas en tu propiedad o escuela? Seguí estas recomendaciones:</h3>
+      <ul>
+        <li><strong>No arrojes insecticidas, humo ni agua:</strong> Esto altera gravemente a la colonia, provoca picaduras y no resuelve el problema de fondo.</li>
+        <li><strong>Mantené distancia y aislá el sector:</strong> Alejá a niños y mascotas del área de vuelo hasta que llegue el rescatista.</li>
+        <li><strong>Sacá una foto o video breve a distancia:</strong> Envianos la imagen por WhatsApp junto con la localidad y altura aproximada para cotizar el operativo sin compromiso.</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>
+    <p><strong>Apiario Néctar & Origen — Servicio Profesional de Rescate Apícola</strong></p>
+    <p>Claudio Pardini & Mariela Cantero | Peritos Apicultores (SADA) — Integrantes del Grupo Nacional de Rescate</p>
+    <p style="margin-top: 0.8rem; font-size: 0.8rem;">Trabajo profesional arancelado • Protegemos a las abejas y cuidamos a tu comunidad</p>
+  </footer>
+
+</body>
+</html>
